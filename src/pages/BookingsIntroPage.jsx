@@ -6,7 +6,7 @@ import {
   Check,
   Copy,
   Handshake,
-  Link2,
+  LinkSimple,
 } from '@phosphor-icons/react';
 import { DashboardLayout } from '../components/layout/DashboardLayout';
 import { ToastBanner } from '../components/ui/ToastBanner';
@@ -227,7 +227,7 @@ export function BookingsIntroPage() {
                   onClick={() => navigate('/onboarding/website')}
                   className="h-[34px] px-3 rounded-[8px] text-[13px] font-medium text-[#5f5f69] hover:text-[#18171d] inline-flex items-center gap-1 cursor-pointer"
                 >
-                  <Link2 size={14} />
+                  <LinkSimple size={14} />
                   <span>Preview page</span>
                 </button>
               </div>
