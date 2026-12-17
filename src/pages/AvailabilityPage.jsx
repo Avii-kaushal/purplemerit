@@ -265,7 +265,7 @@ export function AvailabilityPage() {
 
   return (
     <DashboardLayout dimmed={Boolean(unsavedModal) || unavailableModalOpen}>
-      <div className="max-w-[1174px] mx-auto px-5 sm:px-8 lg:px-10 py-6 pb-24">
+      <div className="max-w-[1174px] mx-auto px-5 sm:px-8 lg:px-10 py-6 pb-36">
         {/* Top Back Link */}
         <button
           type="button"
@@ -662,17 +662,23 @@ export function AvailabilityPage() {
 
                           <span className="text-[#6c6c77]">–</span>
 
-                          <select
-                            value={newEndTime}
-                            onChange={(e) => setNewEndTime(e.target.value)}
-                            className="h-[34px] px-3 rounded-[8px] border border-[#e2e0e6] bg-white text-[13px] font-medium text-[#18171d] outline-none cursor-pointer"
-                          >
-                            {END_TIME_OPTIONS.map((t) => (
-                              <option key={t} value={t}>
-                                {t}
-                              </option>
-                            ))}
-                          </select>
+                          <div className="relative">
+                            <select
+                              value={newEndTime}
+                              onChange={(e) => setNewEndTime(e.target.value)}
+                              className="h-[34px] pl-3 pr-7 rounded-[8px] border border-[#e2e0e6] bg-white text-[13px] font-medium text-[#18171d] outline-none appearance-none cursor-pointer focus:border-[#18171d]"
+                            >
+                              {END_TIME_OPTIONS.map((t) => (
+                                <option key={t} value={t}>
+                                  {t}
+                                </option>
+                              ))}
+                            </select>
+                            <CaretDown
+                              size={11}
+                              className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-[#5f5f69]"
+                            />
+                          </div>
 
                           <button
                             type="button"
@@ -779,65 +785,83 @@ export function AvailabilityPage() {
                 <div className="mt-4 space-y-3">
                   <div className="flex items-center justify-between gap-2">
                     <span className="text-[13px] text-[#353241]">Break between calls</span>
-                    <select
-                      value={bookingRules.breakBetween}
-                      onChange={(e) => {
-                        setBookingRules((prev) => ({
-                          ...prev,
-                          breakBetween: e.target.value,
-                        }));
-                        setIsDirty(true);
-                      }}
-                      className="h-[31px] px-2.5 rounded-[7px] border border-[#e2e0e6] bg-white text-[12.5px] font-medium text-[#18171d] outline-none cursor-pointer"
-                    >
-                      {BOOKING_RULE_OPTIONS.breakBetween.map((opt) => (
-                        <option key={opt} value={opt}>
-                          {opt}
-                        </option>
-                      ))}
-                    </select>
+                    <div className="relative">
+                      <select
+                        value={bookingRules.breakBetween}
+                        onChange={(e) => {
+                          setBookingRules((prev) => ({
+                            ...prev,
+                            breakBetween: e.target.value,
+                          }));
+                          setIsDirty(true);
+                        }}
+                        className="h-[31px] pl-2.5 pr-7 rounded-[7px] border border-[#e2e0e6] bg-white text-[12.5px] font-medium text-[#18171d] outline-none appearance-none cursor-pointer focus:border-[#18171d]"
+                      >
+                        {BOOKING_RULE_OPTIONS.breakBetween.map((opt) => (
+                          <option key={opt} value={opt}>
+                            {opt}
+                          </option>
+                        ))}
+                      </select>
+                      <CaretDown
+                        size={11}
+                        className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 text-[#5f5f69]"
+                      />
+                    </div>
                   </div>
 
                   <div className="flex items-center justify-between gap-2">
                     <span className="text-[13px] text-[#353241]">Notice before a booking</span>
-                    <select
-                      value={bookingRules.noticeBefore}
-                      onChange={(e) => {
-                        setBookingRules((prev) => ({
-                          ...prev,
-                          noticeBefore: e.target.value,
-                        }));
-                        setIsDirty(true);
-                      }}
-                      className="h-[31px] px-2.5 rounded-[7px] border border-[#e2e0e6] bg-white text-[12.5px] font-medium text-[#18171d] outline-none cursor-pointer"
-                    >
-                      {BOOKING_RULE_OPTIONS.noticeBefore.map((opt) => (
-                        <option key={opt} value={opt}>
-                          {opt}
-                        </option>
-                      ))}
-                    </select>
+                    <div className="relative">
+                      <select
+                        value={bookingRules.noticeBefore}
+                        onChange={(e) => {
+                          setBookingRules((prev) => ({
+                            ...prev,
+                            noticeBefore: e.target.value,
+                          }));
+                          setIsDirty(true);
+                        }}
+                        className="h-[31px] pl-2.5 pr-7 rounded-[7px] border border-[#e2e0e6] bg-white text-[12.5px] font-medium text-[#18171d] outline-none appearance-none cursor-pointer focus:border-[#18171d]"
+                      >
+                        {BOOKING_RULE_OPTIONS.noticeBefore.map((opt) => (
+                          <option key={opt} value={opt}>
+                            {opt}
+                          </option>
+                        ))}
+                      </select>
+                      <CaretDown
+                        size={11}
+                        className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 text-[#5f5f69]"
+                      />
+                    </div>
                   </div>
 
                   <div className="flex items-center justify-between gap-2">
                     <span className="text-[13px] text-[#353241]">Book up to</span>
-                    <select
-                      value={bookingRules.bookUpTo}
-                      onChange={(e) => {
-                        setBookingRules((prev) => ({
-                          ...prev,
-                          bookUpTo: e.target.value,
-                        }));
-                        setIsDirty(true);
-                      }}
-                      className="h-[31px] px-2.5 rounded-[7px] border border-[#e2e0e6] bg-white text-[12.5px] font-medium text-[#18171d] outline-none cursor-pointer"
-                    >
-                      {BOOKING_RULE_OPTIONS.bookUpTo.map((opt) => (
-                        <option key={opt} value={opt}>
-                          {opt}
-                        </option>
-                      ))}
-                    </select>
+                    <div className="relative">
+                      <select
+                        value={bookingRules.bookUpTo}
+                        onChange={(e) => {
+                          setBookingRules((prev) => ({
+                            ...prev,
+                            bookUpTo: e.target.value,
+                          }));
+                          setIsDirty(true);
+                        }}
+                        className="h-[31px] pl-2.5 pr-7 rounded-[7px] border border-[#e2e0e6] bg-white text-[12.5px] font-medium text-[#18171d] outline-none appearance-none cursor-pointer focus:border-[#18171d]"
+                      >
+                        {BOOKING_RULE_OPTIONS.bookUpTo.map((opt) => (
+                          <option key={opt} value={opt}>
+                            {opt}
+                          </option>
+                        ))}
+                      </select>
+                      <CaretDown
+                        size={11}
+                        className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 text-[#5f5f69]"
+                      />
+                    </div>
                   </div>
                 </div>
 

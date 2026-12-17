@@ -45,7 +45,7 @@ export function DashboardLayout({
       <main className="flex-1 min-w-0 bg-white relative">
         {children}
         {dimmed && (
-          <div className="pointer-events-none fixed inset-0 bg-black/30 z-30" />
+          <div className="pointer-events-none fixed inset-0 bg-black/30 z-40" />
         )}
       </main>
 

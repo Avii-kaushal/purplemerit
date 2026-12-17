@@ -190,14 +190,16 @@ export function WebsiteCustomizePage() {
                     <p className="text-[10px] font-semibold text-[#18171d] mb-2">
                       Highlights
                     </p>
-                    <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5">
+                    <div className="grid grid-cols-6 gap-1">
                       {HIGHLIGHTS.map((h) => (
                         <div
                           key={h}
-                          className="flex flex-col items-center gap-1 shrink-0"
+                          className="flex flex-col items-center gap-1 min-w-0"
                         >
-                          <div className="size-[32px] rounded-[8px] border border-[#e8e6e1] bg-[#f4f3ef]" />
-                          <span className="text-[7px] text-[#5f5f69]">{h}</span>
+                          <div className="size-[26px] rounded-[7px] border border-[#e8e6e1] bg-[#f4f3ef]" />
+                          <span className="text-[6.5px] text-[#5f5f69] truncate max-w-full">
+                            {h}
+                          </span>
                         </div>
                       ))}
                     </div>
@@ -530,8 +532,8 @@ export function WebsiteCustomizePage() {
             </div>
           </div>
 
-          {/* Bottom-left CTAs */}
-          <div className="flex flex-wrap items-center gap-4">
+          {/* Bottom-left CTAs (desktop) */}
+          <div className="hidden xl:flex flex-wrap items-center gap-4">
             <button
               type="button"
               onClick={() => navigate('/bookings/intro')}
@@ -642,6 +644,25 @@ export function WebsiteCustomizePage() {
               <LinkSimple size={19} className="text-[#5f5f69] shrink-0" />
               <span>Replace every other bio link with this one</span>
             </div>
+          </div>
+
+          {/* Mobile / Tablet CTAs below customizer */}
+          <div className="flex flex-col sm:flex-row xl:hidden gap-3 pt-1">
+            <button
+              type="button"
+              onClick={() => navigate('/bookings/intro')}
+              style={{ backgroundColor: activeTheme.color }}
+              className="w-full sm:flex-1 h-[56px] px-6 rounded-[12px] text-white text-[15.5px] font-semibold hover:opacity-95 transition-opacity cursor-pointer"
+            >
+              Complete Building the Website
+            </button>
+            <button
+              type="button"
+              onClick={() => navigate('/bookings')}
+              className="w-full sm:w-auto h-[56px] px-6 rounded-[12px] border border-[#e2e0e6] bg-[#fafaf8] text-[15.5px] font-semibold text-[#18171d] hover:bg-[#f1f0ec] transition-colors cursor-pointer"
+            >
+              Skip to Dashboard
+            </button>
           </div>
         </div>
       </div>

@@ -12,7 +12,7 @@ export function FloatingBookingBar() {
   };
 
   return (
-    <div className="fixed bottom-6 right-8 z-30 hidden sm:flex items-center gap-2.5 rounded-[12px] border border-[#e2e0e6] bg-white pl-4 pr-2.5 py-2 shadow-[0px_6px_20px_rgba(0,0,0,0.08)]">
+    <div className="fixed bottom-6 right-8 z-20 hidden sm:flex items-center gap-2.5 rounded-[12px] border border-[#e2e0e6] bg-white pl-4 pr-2.5 py-2 shadow-[0px_6px_20px_rgba(0,0,0,0.08)]">
       <Globe size={16} className="text-[#5f5f69] shrink-0" />
       <div className="mr-2">
         <p className="text-[11px] leading-[14px] text-[#6c6c77]">Your booking page</p>
