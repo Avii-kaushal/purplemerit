@@ -1,0 +1,53 @@
+/* Exact Figma design tokens extracted from Assignment (Copy) */
+:root {
+  /* Typography */
+  --font-family: 'Geist', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-inter: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Surfaces & Backgrounds */
+  --surface-raised: #ffffff;
+  --surface-base: #f1f0ec;
+  --surface-sidebar: #f5f6f9;
+  --action-secondary: #fafaf8;
+
+  /* Borders */
+  --border-default: #e2e0e6;
+  --border-subtle: #f0eeeb;
+  --border-card: #e7e6eb;
+
+  /* Text */
+  --text-primary: #353241;
+  --text-secondary: #5f5f69;
+  --text-tertiary: #6c6c77;
+  --text-inverse: #ffffff;
+
+  /* Brand & Neutrals */
+  --neutral-900: #18171d;
+  --btn-disabled-bg: #e5e5e8;
+  --btn-disabled-text: #a6a6ad;
+
+  /* Accents & Status */
+  --brand-purple: #523df5;
+  --brand-charcoal: #030602;
+  --brand-orange: #ec5b2d;
+  --brand-red: #d63f32;
+  --violet-500: #613584;
+  --violet-100: #e5deeb;
+  --violet-50: #e7defd;
+  --error-red: #db332e;
+  --coral-red: #c8534f;
+  --green-toast: #4e8e64;
+  --green-500: #339933;
+  --green-tint: #e9f2ed;
+  --amber-bg: #fdf4e6;
+  --amber-text: #9a6318;
+
+  /* Radii & Spacing */
+  --radius-sm: 8px;
+  --space-100: 8px;
+  --space-300: 24px;
+
+  /* Shadows */
+  --elevation-md: 0px 4px 12px 0px rgba(0, 0, 0, 0.08);
+  --elevation-lg: 0px 10px 28px 0px rgba(0, 0, 0, 0.12);
+}
